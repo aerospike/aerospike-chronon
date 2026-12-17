@@ -553,8 +553,8 @@ Requires JDK 17+ (the `ai.chronon` jars are compiled for Java 17) — run sbt wi
 Chronon, Spark, slf4j and logback left out because the host JVM supplies them:
 
 ```
-target/scala-2.12/aerospike-chronon-assembly-0.0.2-SNAPSHOT.jar   # Scala 2.12
-target/scala-2.13/aerospike-chronon-assembly-0.0.2-SNAPSHOT.jar   # Scala 2.13
+target/scala-2.12/aerospike-chronon-assembly-0.0.3-SNAPSHOT.jar   # Scala 2.12
+target/scala-2.13/aerospike-chronon-assembly-0.0.3-SNAPSHOT.jar   # Scala 2.13
 ```
 
 Use the jar whose Scala version matches the Chronon runtime (2.12 for the
@@ -567,7 +567,7 @@ Point Chronon's `run.py` at it:
 
 ```
 python run.py --mode=fetch \
-  --online-jar=target/scala-2.12/aerospike-chronon-assembly-0.0.2-SNAPSHOT.jar \
+  --online-jar=target/scala-2.12/aerospike-chronon-assembly-0.0.3-SNAPSHOT.jar \
   --online-class=com.aerospike.chronon.ChrononAerospikeApi \
   -Zaerospike.hosts=host1,host2 -Zaerospike.namespace=features ...
 ```
@@ -577,7 +577,7 @@ For bulk loads, submit the loader from the same jar:
 ```
 spark-submit --class com.aerospike.chronon.Spark2AerospikeLoader \
   [--conf spark.chronon.partition.column=dt --conf spark.chronon.partition.format=yyyyMMdd] \
-  target/scala-2.12/aerospike-chronon-assembly-0.0.2-SNAPSHOT.jar \
+  target/scala-2.12/aerospike-chronon-assembly-0.0.3-SNAPSHOT.jar \
   --table-name team.my_gb_upload --end-ds 2026-10-13 \
   --aerospike-hosts host1,host2 --namespace features --ttl 432000 [--allow-empty]
 ```
