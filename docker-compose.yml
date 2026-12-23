@@ -79,7 +79,7 @@ services:
   # Server image override: AEROSPIKE_TLS_IMAGE.
   tls-certs-init:
     profiles: ["tls"]
-    image: ${AEROSPIKE_TLS_INIT_IMAGE:-eclipse-temurin:21-jdk@sha256:ebfbb18d11ff163ee83b21258acf12248af48d22a0fdfdc68fa1a1516c05976a}
+    image: ${AEROSPIKE_TLS_INIT_IMAGE:-eclipse-temurin:25-jdk@sha256:a3004be8af9de358fb952d3535a3c3475d16d32430b9dff29f91a6fb8f9c8677}
     entrypoint: ["timeout", "180", "sh", "/scripts/gen-tls-certs.sh"]
     environment:
       AEROSPIKE_TLS_CERT_DIR: /certs
