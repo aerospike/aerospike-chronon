@@ -11,7 +11,7 @@ services:
     # Pinned for reproducibility — the env-var config template (NSUP_PERIOD
     # substitution) is image-version-specific; a mounted aerospike.conf does NOT
     # work because the entrypoint regenerates it unconditionally.
-    image: aerospike/aerospike-server:8.1.2.5
+    image: aerospike/aerospike-server:8.2.0.2-21
     container_name: aerospike-chronon-test
     cap_drop:
       - ALL
@@ -40,7 +40,7 @@ services:
   # nsup fail-fast ITs. Profile-gated so `docker compose up` does not start it;
   # AerospikeDockerSpec.withNsup0Server brings it up for one test and removes it.
   aerospike-nosup:
-    image: aerospike/aerospike-server:8.1.2.5
+    image: aerospike/aerospike-server:8.2.0.2-21
     container_name: aerospike-chronon-test-nosup
     profiles: ["nsup0"]
     cap_drop:
@@ -90,7 +90,7 @@ services:
       - ${AEROSPIKE_TLS_CERT_DIR:-./docker/tls-certs}:/certs
 
   aerospike-tls:
-    image: ${AEROSPIKE_TLS_IMAGE:-aerospike/aerospike-server-enterprise:8.2.0.1}
+    image: ${AEROSPIKE_TLS_IMAGE:-aerospike/aerospike-server-enterprise:8.2.1.0-82}
     container_name: aerospike-chronon-test-tls
     profiles: ["tls"]
     depends_on:
@@ -118,7 +118,7 @@ services:
 
   # Same fixture with tls-authenticate-client any — mTLS-required tests.
   aerospike-tls-mtls:
-    image: ${AEROSPIKE_TLS_IMAGE:-aerospike/aerospike-server-enterprise:8.2.0.1}
+    image: ${AEROSPIKE_TLS_IMAGE:-aerospike/aerospike-server-enterprise:8.2.1.0-82}
     container_name: aerospike-chronon-test-tls-mtls
     profiles: ["tls"]
     depends_on:
